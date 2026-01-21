@@ -27,26 +27,32 @@ function getComputerChoice() {
     }
 }
 
+// add a div for displaying the results
+const div = document.createElement("div");
+div.style.whiteSpace = "pre-line"; // Preserves line breaks from \n
+document.body.appendChild(div);
+
 // Play a round of the game
 function playRound(humanChoice, computerChoice) {
     roundNumber++;
-    console.log(`\n--- Round ${roundNumber} ---`);
-    console.log(`You chose: ${humanChoice}`);
-    console.log(`Computer chose: ${computerChoice}`);
+    div.textContent += `\n--- Round ${roundNumber} ---\n`;
+    div.textContent += `You chose: ${humanChoice}\n`;
+    div.textContent += `Computer chose: ${computerChoice}\n`;
     
     if (humanChoice === computerChoice) {
-        console.log("Draw, go again!");
+        div.textContent += "Draw, go again!\n";
     } else if (humanChoice === "rock" && computerChoice === "scissors" ||
         humanChoice === "paper" && computerChoice === "rock" ||
         humanChoice === "scissors" && computerChoice === "paper") {
-        console.log("Nice, you won!");
+        div.textContent += "Nice, you won!\n";
         humanScore++;
     } else {
-        console.log("You lose!");
+        div.textContent += "You lose!\n";
         computerScore++;
     }
     
-    console.log(`Score - Computer: ${computerScore}, You: ${humanScore}`);
+    div.textContent += `Score - Computer: ${computerScore}, You: ${humanScore}\n`;
+    if (humanScore === 5) div.textContent += "You've won the game!\n";
 }
 
 // create variables for each of the buttons
@@ -72,3 +78,5 @@ btnScissors.addEventListener("click", () => {
     const computerChoice = getComputerChoice();
     playRound(humanChoice, computerChoice);
 });
+
+
