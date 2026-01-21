@@ -10,57 +10,65 @@
 //We need to run the playGame() function only once 
 //The playGame() function should run 5 rounds of the game, running getComputerChoice() and getHumanChoice() once each round.
 
+// Score tracking (accessible to all functions)
+let humanScore = 0;
+let computerScore = 0;
+let roundNumber = 0;
 
-
-
-function playGame() {
-    function getComputerChoice() {
-        let randomNumber = Math.random();
-        if (randomNumber <= 0.33) {
-            return "rock";
-        } else if (randomNumber > 0.33 && randomNumber <= 0.66) {
-            return "paper";
-        } else {
-            return "scissors";
-        }
-    }
-    
-    function getHumanChoice() {
-        return prompt("Rock, Paper or Scissors?", "Rock").toLowerCase();
-    }
-    
-    let humanScore = 0;
-    let computerScore = 0;
-    
-    function playRound(humanChoice, computerChoice, roundNumber) {
-        console.log(`\n--- Round ${roundNumber} ---`);
-        console.log(`You chose: ${humanChoice}`);
-        console.log(`Computer chose: ${computerChoice}`);
-        
-        if (humanChoice === computerChoice) {
-            console.log("Draw, go again!");
-        } else if (humanChoice === "rock" && computerChoice === "scissors" ||
-            humanChoice === "paper" && computerChoice === "rock" ||
-            humanChoice === "scissors" && computerChoice === "paper") {
-            console.log("Nice, you won!");
-            humanScore++;
-        } else {
-            console.log("You lose!");
-            computerScore++;
-        }
-        
-        console.log(`Score - Computer: ${computerScore}, You: ${humanScore}`);
-    }
-    
-    for (let i = 0; i < 5; i++) {
-        const computerChoice = getComputerChoice();
-        const humanChoice = getHumanChoice();
-        playRound(humanChoice, computerChoice, i + 1);
+// Get computer's choice
+function getComputerChoice() {
+    let randomNumber = Math.random();
+    if (randomNumber <= 0.33) {
+        return "rock";
+    } else if (randomNumber > 0.33 && randomNumber <= 0.66) {
+        return "paper";
+    } else {
+        return "scissors";
     }
 }
 
-playGame();
+// Play a round of the game
+function playRound(humanChoice, computerChoice) {
+    roundNumber++;
+    console.log(`\n--- Round ${roundNumber} ---`);
+    console.log(`You chose: ${humanChoice}`);
+    console.log(`Computer chose: ${computerChoice}`);
+    
+    if (humanChoice === computerChoice) {
+        console.log("Draw, go again!");
+    } else if (humanChoice === "rock" && computerChoice === "scissors" ||
+        humanChoice === "paper" && computerChoice === "rock" ||
+        humanChoice === "scissors" && computerChoice === "paper") {
+        console.log("Nice, you won!");
+        humanScore++;
+    } else {
+        console.log("You lose!");
+        computerScore++;
+    }
+    
+    console.log(`Score - Computer: ${computerScore}, You: ${humanScore}`);
+}
 
+// create variables for each of the buttons
+const btnScissors = document.querySelector(".btn-scissors");
+const btnPaper = document.querySelector(".btn-paper");
+const btnRock = document.querySelector(".btn-rock");
 
+// add event listeners to each of the buttons
+btnRock.addEventListener("click", () => {
+    const humanChoice = "rock";
+    const computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
 
+btnPaper.addEventListener("click", () => {
+    const humanChoice = "paper";
+    const computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
 
+btnScissors.addEventListener("click", () => {
+    const humanChoice = "scissors";
+    const computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
